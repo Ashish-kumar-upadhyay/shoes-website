@@ -11,7 +11,7 @@ const CartItemSchema = new Schema(
   { _id: false },
 );
 
-const CartSchema = new Schema<ICart>(
+const CartSchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: "User", required: true, unique: true },
     items: { type: [CartItemSchema], default: [] },

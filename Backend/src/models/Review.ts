@@ -1,7 +1,7 @@
 import mongoose, { Schema, models, model } from "mongoose";
 import type { IReview } from "@/types";
 
-const ReviewSchema = new Schema<IReview>(
+const ReviewSchema = new Schema(
   {
     product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
     user: { type: Schema.Types.ObjectId, ref: "User", required: true },

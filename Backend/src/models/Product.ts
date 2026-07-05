@@ -9,7 +9,7 @@ const ColorSchema = new Schema(
   { _id: false },
 );
 
-const ProductSchema = new Schema<IProduct>(
+const ProductSchema = new Schema(
   {
     slug: { type: String, required: true, unique: true },
     name: { type: String, required: true },
