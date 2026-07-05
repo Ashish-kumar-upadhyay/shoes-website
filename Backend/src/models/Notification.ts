@@ -13,7 +13,7 @@ export interface INotification {
   createdAt: Date;
 }
 
-const NotificationSchema = new Schema<INotification>(
+const NotificationSchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: "User", required: true },
     type: { type: String, enum: ["order_success", "order_status"], required: true },

@@ -8,7 +8,7 @@ export function middleware(request: NextRequest) {
     "http://localhost:8081",
     "http://localhost:3000",
     process.env.FRONTEND_URL,
-  ].filter(Boolean);
+  ].filter((o): o is string => Boolean(o));
 
   const isAllowedOrigin = origin && allowedOrigins.includes(origin);
 

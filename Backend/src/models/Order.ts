@@ -1,7 +1,7 @@
 import mongoose, { Schema, models, model } from "mongoose";
 import type { IOrder, IOrderItem, OrderStatus } from "@/types";
 
-const OrderItemSchema = new Schema<IOrderItem>(
+const OrderItemSchema = new Schema(
   {
     product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
     name: { type: String, required: true },
@@ -26,7 +26,7 @@ const ShippingSchema = new Schema(
   { _id: false },
 );
 
-const OrderSchema = new Schema<IOrder>(
+const OrderSchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: "User", required: true },
     items: { type: [OrderItemSchema], required: true },

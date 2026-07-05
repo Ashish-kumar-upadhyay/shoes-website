@@ -1,7 +1,7 @@
 import mongoose, { Schema, models, model } from "mongoose";
 import type { IUser } from "@/types";
 
-const UserSchema = new Schema<IUser>(
+const UserSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
