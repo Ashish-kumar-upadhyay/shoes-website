@@ -5,7 +5,10 @@ const UserSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    password: { type: String, required: true, select: false },
+    password: { type: String, required: false, select: false },
+    googleId: { type: String, required: false, unique: true, sparse: true },
+    provider: { type: String, enum: ["local", "google"], default: "local" },
+    picture: { type: String, required: false },
   },
   { timestamps: true },
 );

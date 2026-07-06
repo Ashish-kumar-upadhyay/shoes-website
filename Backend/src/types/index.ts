@@ -87,6 +87,9 @@ export interface IUser {
   name: string;
   email: string;
   password?: string;
+  googleId?: string;
+  provider?: "local" | "google";
+  picture?: string;
   createdAt: Date;
   updatedAt: Date;
 }

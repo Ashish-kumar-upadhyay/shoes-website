@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search, Heart, ShoppingBag, User, Footprints, LogOut } from "lucide-react";
+import { Search, Heart, ShoppingBag, User, Footprints, LogOut, Shield } from "lucide-react";
 import { useAuth, useStore } from "@/lib/store";
 import { NotificationsPanel } from "@/components/notifications-panel";
 import { useState } from "react";
@@ -50,7 +50,7 @@ function IconBtn({
 }
 
 function Pill({ children, active = false, to, search }: { children: React.ReactNode; active?: boolean; to?: string; search?: Record<string, unknown> }) {
-  const cls = `whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${
+  const cls = `shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${
     active
       ? "bg-neutral-900 text-white"
       : "bg-white text-neutral-800 ring-1 ring-black/10 hover:bg-neutral-900 hover:text-white"
@@ -74,6 +74,9 @@ export function SiteHeader() {
   return (
     <>
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-4 sm:px-6 sm:py-5 md:px-10">
+        <IconBtn to="/admin-login" ariaLabel="Admin login">
+          <Shield className="h-4 w-4" />
+        </IconBtn>
         <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold md:col-start-2 md:justify-self-center">
           <Footprints className="h-4 w-4" />
           Treadly
@@ -104,9 +107,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 px-4 pb-4 sm:px-6 sm:pb-6 md:flex-row md:flex-wrap md:items-center md:px-10">
+      <div className="flex min-w-0 flex-col gap-2 px-4 pb-4 sm:px-6 sm:pb-6 md:flex-row md:flex-wrap md:items-center md:px-10">
         {/* Search + About + FAQ (first on mobile, inline on desktop) */}
-        <div className="order-1 flex items-center gap-2 md:order-2 md:flex-1">
+        <div className="order-1 flex min-w-0 items-center gap-2 md:order-2 md:flex-1">
           <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 transition focus-within:bg-white focus-within:ring-1 focus-within:ring-neutral-900">
             <input
               placeholder="Search"
@@ -125,8 +128,8 @@ export function SiteHeader() {
           <Pill to="/about">About</Pill>
           <Pill to="/faq">FAQ's</Pill>
         </div>
-        {/* Category pills (below on mobile, first on desktop) */}
-        <div className="order-2 -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:order-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+        {/* Category pills (wrap on mobile, inline on desktop) */}
+        <div className="order-2 flex min-w-0 w-full flex-wrap items-center gap-2 md:order-1 md:w-auto">
           {nav.map((n) => (
             <Pill 
               key={n} 
@@ -134,7 +137,14 @@ export function SiteHeader() {
               search={{ category: n }}
               active={false}
             >
-              {n}
+              {n === "New Collection" ? (
+                <>
+                  <span className="sm:hidden">New</span>
+                  <span className="hidden sm:inline">New Collection</span>
+                </>
+              ) : (
+                n
+              )}
             </Pill>
           ))}
         </div>

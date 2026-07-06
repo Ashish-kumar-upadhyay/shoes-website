@@ -19,6 +19,26 @@ function LoginPage() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const handleGoogleLogin = async () => {
+    setGoogleLoading(true);
+    setError("");
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/google");
+      const data = await response.json();
+      
+      if (data.success && data.authUrl) {
+        window.location.href = data.authUrl;
+      } else {
+        setError("Failed to initiate Google login");
+      }
+    } catch (err) {
+      setError("Failed to connect to Google login");
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#efeeea] font-sans">
@@ -160,9 +180,11 @@ function LoginPage() {
 
               <button
                 type="button"
-                className="w-full rounded-full bg-white py-3 text-sm font-semibold ring-1 ring-black/10 transition hover:bg-neutral-50"
+                onClick={handleGoogleLogin}
+                disabled={googleLoading}
+                className="w-full rounded-full bg-white py-3 text-sm font-semibold ring-1 ring-black/10 transition hover:bg-neutral-50 disabled:opacity-60"
               >
-                Continue with Google
+                {googleLoading ? "Connecting to Google..." : "Continue with Google"}
               </button>
             </form>
 
